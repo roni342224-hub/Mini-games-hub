@@ -13,7 +13,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-2: #a855f7;
     }
 
     * {
@@ -101,7 +100,6 @@
       border-color: var(--accent);
     }
 
-    /* Grid Menu - 4 cards evenly on desktop */
     .grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -109,15 +107,11 @@
     }
 
     @media (max-width: 980px) {
-      .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 560px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
+      .grid { grid-template-columns: 1fr; }
     }
 
     .card {
@@ -173,10 +167,7 @@
       margin-bottom: 14px;
     }
 
-    .card h2 {
-      font-size: 1.22rem;
-      margin-bottom: 6px;
-    }
+    .card h2 { font-size: 1.22rem; margin-bottom: 6px; }
 
     .card p {
       color: var(--muted);
@@ -226,9 +217,7 @@
       border-bottom: 1px dashed rgba(148, 163, 184, 0.1);
     }
 
-    .mini-lb-row:last-child {
-      border-bottom: none;
-    }
+    .mini-lb-row:last-child { border-bottom: none; }
 
     .card-actions {
       width: 100%;
@@ -250,30 +239,12 @@
       transition: background 0.18s, transform 0.1s;
     }
 
-    .btn:hover {
-      background: rgba(71, 85, 105, 0.95);
-    }
+    .btn:hover { background: rgba(71, 85, 105, 0.95); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); border: none; }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-ghost { background: rgba(15, 23, 42, 0.7); font-size: 0.83rem; padding: 10px 11px; }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      border: none;
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-ghost {
-      background: rgba(15, 23, 42, 0.7);
-      font-size: 0.83rem;
-      padding: 10px 11px;
-    }
-
-    /* Game View */
     .game-view {
       display: none;
       background: rgba(15, 23, 42, 0.86);
@@ -285,9 +256,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .game-view.active {
-      display: block;
-    }
+    .game-view.active { display: block; }
 
     .top-bar {
       display: flex;
@@ -307,6 +276,78 @@
       display: block;
       margin: 0 auto 14px;
     }
+
+    /* Circle Arcade Stage */
+    .circle-stage {
+      position: relative;
+      width: 520px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 14px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      background: radial-gradient(circle at center, #18181b 0%, #0d0d0f 75%);
+    }
+
+    .circle-stage canvas {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .circle-intro {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 3;
+      pointer-events: none;
+      padding: 20px;
+    }
+
+    .circle-title {
+      color: #f8fafc;
+      font-size: clamp(1.3rem, 3.6vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+      transform: skewX(-6deg);
+    }
+
+    .circle-title em {
+      font-style: italic;
+      font-size: 1.18em;
+      letter-spacing: 0.5px;
+    }
+
+    .circle-go {
+      pointer-events: auto;
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: none;
+      background: #f8fafc;
+      color: #09090b;
+      font-size: 1.35rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .circle-go:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 38px rgba(255, 255, 255, 0.55);
+    }
+
+    .circle-go:active { transform: scale(0.95); }
 
     .status {
       font-size: 1.15rem;
@@ -346,10 +387,7 @@
       border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
-    .lb-table th {
-      color: var(--muted);
-      font-weight: 600;
-    }
+    .lb-table th { color: var(--muted); font-weight: 600; }
 
     .reaction-box {
       width: 100%;
@@ -397,7 +435,6 @@
       color: #cbd5e1;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -409,9 +446,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
@@ -448,9 +483,8 @@
       </div>
     </header>
 
-    <!-- תפריט ראשי -->
     <div id="menu" class="grid">
-      <div class="card" style="--card-accent: linear-gradient(90deg, #ec4899, #a855f7);">
+      <div class="card" style="--card-accent: linear-gradient(90deg, #22c55e, #eab308, #ef4444);">
         <button class="card-play" onclick="openGame('circle')">
           <div class="icon-wrap">⭕</div>
           <h2>צייר עיגול מושלם</h2>
@@ -512,10 +546,16 @@
       <div class="top-bar">
         <button class="btn" onclick="goHome()">← חזרה לתפריט</button>
         <h2>⭕ צייר עיגול מושלם</h2>
-        <button class="btn btn-primary" onclick="clearCircle()">נקה</button>
+        <button class="btn btn-primary" onclick="resetCircleIntro()">מסך GO</button>
       </div>
-      <canvas id="circleCanvas" width="420" height="420"></canvas>
-      <div class="status" id="circleStatus">לחץ וגרור כדי לצייר עיגול סביב הנקודה</div>
+      <div class="circle-stage">
+        <canvas id="circleCanvas" width="520" height="520"></canvas>
+        <div id="circleIntro" class="circle-intro">
+          <div class="circle-title">Can you draw a<br><em>PERFECT</em> CIRCLE ?</div>
+          <button class="circle-go" onclick="startCircleGame()">GO</button>
+        </div>
+      </div>
+      <div class="status" id="circleStatus">לחץ GO כדי להתחיל</div>
       <div class="game-lb" id="lb-circle"></div>
     </div>
 
@@ -560,7 +600,6 @@
     </div>
   </div>
 
-  <!-- Modal Leaderboard -->
   <div id="lbModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-head">
@@ -581,7 +620,6 @@
 
     const STORAGE_KEY = 'mini_arcade_leaderboards_v1';
     const NAME_KEY = 'mini_arcade_player_name';
-
     const playerInput = document.getElementById('playerName');
     playerInput.value = localStorage.getItem(NAME_KEY) || 'אורח';
 
@@ -640,12 +678,7 @@
           <td style="color:#94a3b8;">${row.time || ''}</td>
         </tr>
       `).join('');
-      return `
-        <table class="lb-table">
-          <thead><tr><th>#</th><th>שחקן</th><th>תוצאה</th><th>שעה</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      return `<table class="lb-table"><thead><tr><th>#</th><th>שחקן</th><th>תוצאה</th><th>שעה</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
     function renderLeaderboards() {
@@ -661,15 +694,8 @@
         const mini = document.getElementById(`mini-${game}`);
         const top3 = sorted.slice(0, 3);
         mini.innerHTML = `
-          <div class="mini-lb-title">
-            <span>טופ (${META[game].asc ? 'הכי מהיר' : 'הכי גבוה'})</span>
-            <span>${sorted.length} תוצאות</span>
-          </div>
-          ${
-            top3.length
-              ? top3.map((r, i) => `<div class="mini-lb-row"><span>${i + 1}. ${escapeHtml(r.name)}</span><strong>${r.value}${META[game].unit}</strong></div>`).join('')
-              : '<div class="mini-lb-row" style="color:#94a3b8;">שחק כדי להיכנס לטופ</div>'
-          }
+          <div class="mini-lb-title"><span>טופ (${META[game].asc ? 'הכי מהיר' : 'הכי גבוה'})</span><span>${sorted.length} תוצאות</span></div>
+          ${top3.length ? top3.map((r, i) => `<div class="mini-lb-row"><span>${i + 1}. ${escapeHtml(r.name)}</span><strong>${r.value}${META[game].unit}</strong></div>`).join('') : '<div class="mini-lb-row" style="color:#94a3b8;">שחק כדי להיכנס לטופ</div>'}
         `;
 
         const gameLb = document.getElementById(`lb-${game}`);
@@ -689,18 +715,15 @@
       document.getElementById('lbModal').classList.add('open');
     }
 
-    function closeModal() {
-      document.getElementById('lbModal').classList.remove('open');
-    }
-
+    function closeModal() { document.getElementById('lbModal').classList.remove('open'); }
     renderLeaderboards();
 
-    // ניווט
     function openGame(name) {
       document.getElementById('menu').classList.add('hidden');
       document.querySelectorAll('.game-view').forEach(el => el.classList.remove('active'));
       document.getElementById(`game-${name}`).classList.add('active');
-      if (name === 'circle') clearCircle();
+      stopIntroLoop();
+      if (name === 'circle') resetCircleIntro();
       if (name === 'dino') drawDinoStatic();
       if (name === 'reaction') resetReaction();
       if (name === 'cps') resetCps();
@@ -708,6 +731,7 @@
     }
 
     function goHome() {
+      stopIntroLoop();
       stopDinoLoop();
       clearTimeout(reactionTimer);
       clearInterval(cpsInterval);
@@ -716,47 +740,209 @@
       renderLeaderboards();
     }
 
-    // ==================== 1. עיגול מושלם ====================
+    // ==================== 1. עיגול מושלם (סגנון סרטון + תמונה) ====================
     const cCanvas = document.getElementById('circleCanvas');
     const cCtx = cCanvas.getContext('2d');
-    const cx = cCanvas.width / 2, cy = cCanvas.height / 2;
-    let drawing = false, points = [];
+    const cx = cCanvas.width / 2;
+    const cy = cCanvas.height / 2;
+    const introEl = document.getElementById('circleIntro');
 
-    function clearCircle() {
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-      cCtx.fillStyle = '#38bdf8';
-      cCtx.beginPath(); cCtx.arc(cx, cy, 5, 0, Math.PI * 2); cCtx.fill();
-      document.getElementById('circleStatus').textContent = 'לחץ וגרור כדי לצייר עיגול סביב הנקודה';
+    let circleMode = 'intro'; // intro | ready | drawing | result
+    let introReq = null;
+    let introTime = 0;
+    let drawing = false;
+    let points = [];
+    let finalScore = null;
+
+    function stopIntroLoop() {
+      if (introReq) {
+        cancelAnimationFrame(introReq);
+        introReq = null;
+      }
+    }
+
+    function accuracyColor(errRatio) {
+      const t = Math.max(0, Math.min(1, errRatio * 3.6));
+      const hue = Math.round((1 - t) * 125); // 125 green -> 60 yellow -> 0 red
+      return `hsl(${hue}, 96%, 52%)`;
+    }
+
+    function resetCircleIntro() {
+      stopIntroLoop();
+      circleMode = 'intro';
+      drawing = false;
       points = [];
+      finalScore = null;
+      introEl.classList.remove('hidden');
+      document.getElementById('circleStatus').textContent = 'לחץ GO כדי להתחיל';
+      animateIntro();
+    }
+
+    function animateIntro() {
+      if (circleMode !== 'intro') return;
+      introTime += 0.016;
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+
+      const ribbons = [
+        { r: 192, len: 2.3, speed: 0.9, w: 6, phase: 0.2 },
+        { r: 215, len: 1.8, speed: -0.65, w: 4, phase: 2.1 },
+        { r: 168, len: 2.6, speed: 1.15, w: 3.5, phase: 4.0 },
+        { r: 232, len: 1.4, speed: 0.45, w: 3, phase: 1.2 }
+      ];
+
+      for (const rib of ribbons) {
+        const steps = 48;
+        const start = introTime * rib.speed + rib.phase;
+        for (let i = 0; i < steps; i++) {
+          const a0 = start + (i / steps) * rib.len;
+          const a1 = start + ((i + 1) / steps) * rib.len;
+          const wobble0 = Math.sin(a0 * 2 + introTime * 1.6) * 14;
+          const wobble1 = Math.sin(a1 * 2 + introTime * 1.6) * 14;
+          const r0 = rib.r + wobble0;
+          const r1 = rib.r + wobble1;
+
+          const x0 = cx + Math.cos(a0) * r0;
+          const y0 = cy + Math.sin(a0) * r0;
+          const x1 = cx + Math.cos(a1) * r1;
+          const y1 = cy + Math.sin(a1) * r1;
+
+          const ratio = i / steps;
+          const hue = Math.round(125 - ratio * 125);
+          cCtx.save();
+          cCtx.strokeStyle = `hsla(${hue}, 98%, 52%, ${0.25 + ratio * 0.72})`;
+          cCtx.shadowColor = `hsl(${hue}, 98%, 52%)`;
+          cCtx.shadowBlur = i > steps - 8 ? 14 : 5;
+          cCtx.lineWidth = rib.w * (0.45 + ratio * 0.85);
+          cCtx.lineCap = 'round';
+          cCtx.beginPath();
+          cCtx.moveTo(x0, y0);
+          cCtx.lineTo(x1, y1);
+          cCtx.stroke();
+          cCtx.restore();
+        }
+      }
+
+      introReq = requestAnimationFrame(animateIntro);
+    }
+
+    function startCircleGame() {
+      stopIntroLoop();
+      circleMode = 'ready';
+      drawing = false;
+      points = [];
+      finalScore = null;
+      introEl.classList.add('hidden');
+      drawCenterDot();
+      document.getElementById('circleStatus').textContent = 'לחץ וגרור סביב הנקודה כדי לצייר עיגול';
+    }
+
+    function drawCenterDot() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      cCtx.save();
+      cCtx.fillStyle = '#f8fafc';
+      cCtx.shadowColor = '#ffffff';
+      cCtx.shadowBlur = 12;
+      cCtx.beginPath();
+      cCtx.arc(cx, cy, 6, 0, Math.PI * 2);
+      cCtx.fill();
+      cCtx.restore();
     }
 
     function getPos(e, canvas) {
       const rect = canvas.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return { x: (clientX - rect.left) * (canvas.width / rect.width), y: (clientY - rect.top) * (canvas.height / rect.height) };
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
     }
 
-    function startDraw(e) { e.preventDefault(); clearCircle(); drawing = true; points.push(getPos(e, cCanvas)); }
-    function moveDraw(e) {
-      if (!drawing) return; e.preventDefault();
-      const p = getPos(e, cCanvas), prev = points[points.length - 1];
-      points.push(p);
-      cCtx.strokeStyle = '#c084fc'; cCtx.lineWidth = 4; cCtx.lineCap = 'round';
-      cCtx.beginPath(); cCtx.moveTo(prev.x, prev.y); cCtx.lineTo(p.x, p.y); cCtx.stroke();
+    function startDraw(e) {
+      if (!document.getElementById('game-circle').classList.contains('active')) return;
+      if (circleMode === 'intro') return;
+      e.preventDefault();
+      circleMode = 'drawing';
+      drawing = true;
+      points = [getPos(e, cCanvas)];
+      drawCenterDot();
     }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const p = getPos(e, cCanvas);
+      const prev = points[points.length - 1];
+      points.push(p);
+
+      const radii = points.map(pt => Math.hypot(pt.x - cx, pt.y - cy));
+      const avg = radii.reduce((a, b) => a + b, 0) / radii.length || 1;
+      const errRatio = Math.abs(Math.hypot(p.x - cx, p.y - cy) - avg) / avg;
+      const color = accuracyColor(errRatio);
+
+      cCtx.save();
+      cCtx.strokeStyle = color;
+      cCtx.shadowColor = color;
+      cCtx.shadowBlur = 12;
+      cCtx.lineWidth = points.length < 8 ? 10 : 5;
+      cCtx.lineCap = 'round';
+      cCtx.beginPath();
+      cCtx.moveTo(prev.x, prev.y);
+      cCtx.lineTo(p.x, p.y);
+      cCtx.stroke();
+      cCtx.restore();
+    }
+
     function endDraw() {
-      if (!drawing) return; drawing = false;
-      if (points.length < 20) { document.getElementById('circleStatus').textContent = 'העיגול קצר מדי — נסה שוב'; return; }
+      if (!drawing) return;
+      drawing = false;
+      if (points.length < 20) {
+        circleMode = 'ready';
+        drawCenterDot();
+        document.getElementById('circleStatus').textContent = 'העיגול קצר מדי — נסה שוב';
+        return;
+      }
+
       const radii = points.map(p => Math.hypot(p.x - cx, p.y - cy));
       const avg = radii.reduce((a, b) => a + b, 0) / radii.length;
       const variance = radii.reduce((a, b) => a + Math.abs(b - avg), 0) / radii.length;
       const closeGap = Math.hypot(points[0].x - points[points.length - 1].x, points[0].y - points[points.length - 1].y);
       const score = Number(Math.max(0, Math.min(99.9, 100 - (variance / avg) * 180 - (closeGap / avg) * 15)).toFixed(1));
-      document.getElementById('circleStatus').textContent = `דיוק: ${score}%`;
+      finalScore = score;
+      circleMode = 'result';
+
+      drawCenterDot();
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1], p1 = points[i];
+        const err = Math.abs(Math.hypot(p1.x - cx, p1.y - cy) - avg) / avg;
+        const col = accuracyColor(err);
+        cCtx.save();
+        cCtx.strokeStyle = col;
+        cCtx.shadowColor = col;
+        cCtx.shadowBlur = 10;
+        cCtx.lineWidth = i > points.length - 6 ? 10 : 4.5;
+        cCtx.lineCap = 'round';
+        cCtx.beginPath();
+        cCtx.moveTo(p0.x, p0.y);
+        cCtx.lineTo(p1.x, p1.y);
+        cCtx.stroke();
+        cCtx.restore();
+      }
+
+      const scoreColor = score >= 88 ? '#84cc16' : score >= 70 ? '#facc15' : '#ef4444';
+      cCtx.save();
+      cCtx.font = '900 58px "Courier New", monospace';
+      cCtx.textAlign = 'center';
+      cCtx.textBaseline = 'middle';
+      cCtx.fillStyle = scoreColor;
+      cCtx.shadowColor = scoreColor;
+      cCtx.shadowBlur = 24;
+      cCtx.fillText(`${score}%`, cx, cy - 6);
+      cCtx.restore();
+      drawCenterDot();
+
+      document.getElementById('circleStatus').textContent = `דיוק: ${score}% — גרור שוב לניסיון נוסף`;
       recordScore('circle', score);
-      cCtx.strokeStyle = 'rgba(34, 197, 94, 0.55)'; cCtx.lineWidth = 2; cCtx.setLineDash([6, 6]);
-      cCtx.beginPath(); cCtx.arc(cx, cy, avg, 0, Math.PI * 2); cCtx.stroke(); cCtx.setLineDash([]);
     }
 
     cCanvas.addEventListener('mousedown', startDraw);
