@@ -39,6 +39,88 @@
       max-width: 1120px;
     }
 
+    /* Welcome / Name Screen */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.2), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.22), transparent 45%),
+        rgba(4, 6, 13, 0.94);
+      backdrop-filter: blur(18px);
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 26px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+
+    .welcome-icon {
+      font-size: 3.4rem;
+      margin-bottom: 10px;
+    }
+
+    .welcome-card h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .welcome-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .welcome-input {
+      width: 100%;
+      background: rgba(2, 6, 23, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 1.05rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .welcome-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .welcome-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .welcome-btn:hover { filter: brightness(1.08); }
+    .welcome-btn:active { transform: scale(0.98); }
+
     header {
       text-align: center;
       margin-bottom: 30px;
@@ -81,23 +163,14 @@
       gap: 10px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 16px;
       border-radius: 16px;
     }
 
-    .player-bar input {
-      background: rgba(2, 6, 23, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.28);
-      color: var(--text);
-      padding: 8px 12px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      width: 190px;
-      outline: none;
-    }
-
-    .player-bar input:focus {
-      border-color: var(--accent);
+    .player-name-pill {
+      color: #7dd3fc;
+      font-weight: 700;
+      font-size: 0.95rem;
     }
 
     .grid {
@@ -243,7 +316,7 @@
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); border: none; }
     .btn-primary:hover { filter: brightness(1.08); }
-    .btn-ghost { background: rgba(15, 23, 42, 0.7); font-size: 0.83rem; padding: 10px 11px; }
+    .btn-ghost { background: rgba(15, 23, 42, 0.7); font-size: 0.83rem; padding: 9px 12px; }
 
     .game-view {
       display: none;
@@ -277,7 +350,6 @@
       margin: 0 auto 14px;
     }
 
-    /* Circle Arcade Stage */
     .circle-stage {
       position: relative;
       width: 520px;
@@ -469,6 +541,17 @@
   </style>
 </head>
 <body>
+  <!-- מסך פתיחה לבחירת שם -->
+  <div id="welcomeScreen" class="welcome-screen hidden">
+    <div class="welcome-card">
+      <div class="welcome-icon">🎮</div>
+      <h1>ברוך הבא למיני-ארקייד</h1>
+      <p>בחר את השם שיופיע בטבלת השיאים. השם נשמר אוטומטית בדפדפן גם אם תצא ותחזור.</p>
+      <input id="welcomeNameInput" class="welcome-input" type="text" maxlength="20" placeholder="הקלד את השם שלך..." />
+      <button class="welcome-btn" onclick="submitWelcomeName()">כניסה למשחקים ←</button>
+    </div>
+  </div>
+
   <div class="container">
     <header>
       <div class="brand-pill">✨ מהדורה משודרגת • דירוג מהגבוה לנמוך</div>
@@ -476,9 +559,8 @@
       <p>משחקים מהירים להעביר את הזמן כשמשעמם</p>
 
       <div class="player-bar">
-        <label for="playerName" style="font-size:0.9rem;color:#cbd5e1;">שם שחקן:</label>
-        <input id="playerName" type="text" maxlength="20" placeholder="למשל: רוני" />
-        <button class="btn btn-ghost" onclick="savePlayerName()">שמור שם</button>
+        <span>מחובר בתור: <span id="currentPlayerLabel" class="player-name-pill">אורח</span></span>
+        <button class="btn btn-ghost" onclick="openWelcomeScreen()">החלף שם</button>
         <button class="btn btn-ghost" onclick="clearAllScores()">אפס דירוגים</button>
       </div>
     </header>
@@ -620,15 +702,73 @@
 
     const STORAGE_KEY = 'mini_arcade_leaderboards_v1';
     const NAME_KEY = 'mini_arcade_player_name';
-    const playerInput = document.getElementById('playerName');
-    playerInput.value = localStorage.getItem(NAME_KEY) || 'אורח';
 
-    function savePlayerName() {
-      const val = (playerInput.value || '').trim() || 'אורח';
-      localStorage.setItem(NAME_KEY, val);
-      playerInput.value = val;
+    // אתחול מוקדם של כל המשתנים כדי למנוע שגיאות TDZ בעת כניסה למשחקים
+    let introReq = null;
+    let introTime = 0;
+    let circleMode = 'intro';
+    let drawing = false;
+    let points = [];
+
+    let dinoReq = null;
+    let dinoRunning = false;
+    let dino = { x: 60, y: 170, w: 34, h: 40, vy: 0, grounded: true };
+    let obstacles = [];
+    let dinoScore = 0;
+    let dinoSpeed = 6;
+    let frameCount = 0;
+
+    let reactionState = 'idle';
+    let reactionTimer = null;
+    let reactionStart = 0;
+
+    let cpsClicks = 0;
+    let cpsTimeLeft = 5.0;
+    let cpsRunning = false;
+    let cpsFinished = false;
+    let cpsInterval = null;
+
+    // מסך פתיחה ושם שחקן
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const welcomeInput = document.getElementById('welcomeNameInput');
+    const currentPlayerLabel = document.getElementById('currentPlayerLabel');
+
+    function getPlayerName() {
+      return (localStorage.getItem(NAME_KEY) || '').trim();
     }
 
+    function updatePlayerLabel() {
+      currentPlayerLabel.textContent = getPlayerName() || 'אורח';
+    }
+
+    function openWelcomeScreen() {
+      welcomeInput.value = getPlayerName();
+      welcomeScreen.classList.remove('hidden');
+      setTimeout(() => welcomeInput.focus(), 50);
+    }
+
+    function submitWelcomeName() {
+      const name = (welcomeInput.value || '').trim();
+      if (!name) {
+        welcomeInput.focus();
+        return;
+      }
+      localStorage.setItem(NAME_KEY, name);
+      updatePlayerLabel();
+      welcomeScreen.classList.add('hidden');
+    }
+
+    welcomeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitWelcomeName();
+    });
+
+    if (!getPlayerName()) {
+      openWelcomeScreen();
+    } else {
+      updatePlayerLabel();
+    }
+
+    // טבלת שיאים
     function loadBoards() {
       try {
         const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
@@ -650,7 +790,7 @@
     }
 
     function recordScore(game, value) {
-      const name = (localStorage.getItem(NAME_KEY) || playerInput.value || 'אורח').trim() || 'אורח';
+      const name = getPlayerName() || 'אורח';
       const now = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
       boards[game].push({ name, value: Number(value), time: now });
       boards[game] = sortBoard(game, boards[game]).slice(0, 15);
@@ -662,6 +802,10 @@
       boards = { circle: [], dino: [], reaction: [], cps: [] };
       localStorage.removeItem(STORAGE_KEY);
       renderLeaderboards();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
     }
 
     function renderTableHtml(game, limit = 10) {
@@ -705,10 +849,6 @@
       }
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
-    }
-
     function openLeaderboardModal(game) {
       document.getElementById('modalTitle').textContent = `🏆 טופ — ${META[game].title}`;
       document.getElementById('modalBody').innerHTML = renderTableHtml(game, 15);
@@ -718,11 +858,32 @@
     function closeModal() { document.getElementById('lbModal').classList.remove('open'); }
     renderLeaderboards();
 
+    // ניווט בין מסכים
+    function stopIntroLoop() {
+      if (introReq) {
+        cancelAnimationFrame(introReq);
+        introReq = null;
+      }
+    }
+
+    function stopDinoLoop() {
+      dinoRunning = false;
+      if (dinoReq) {
+        cancelAnimationFrame(dinoReq);
+        dinoReq = null;
+      }
+    }
+
     function openGame(name) {
+      stopIntroLoop();
+      stopDinoLoop();
+      clearTimeout(reactionTimer);
+      clearInterval(cpsInterval);
+
       document.getElementById('menu').classList.add('hidden');
       document.querySelectorAll('.game-view').forEach(el => el.classList.remove('active'));
       document.getElementById(`game-${name}`).classList.add('active');
-      stopIntroLoop();
+
       if (name === 'circle') resetCircleIntro();
       if (name === 'dino') drawDinoStatic();
       if (name === 'reaction') resetReaction();
@@ -740,30 +901,16 @@
       renderLeaderboards();
     }
 
-    // ==================== 1. עיגול מושלם (סגנון סרטון + תמונה) ====================
+    // ==================== 1. עיגול מושלם ====================
     const cCanvas = document.getElementById('circleCanvas');
     const cCtx = cCanvas.getContext('2d');
     const cx = cCanvas.width / 2;
     const cy = cCanvas.height / 2;
     const introEl = document.getElementById('circleIntro');
 
-    let circleMode = 'intro'; // intro | ready | drawing | result
-    let introReq = null;
-    let introTime = 0;
-    let drawing = false;
-    let points = [];
-    let finalScore = null;
-
-    function stopIntroLoop() {
-      if (introReq) {
-        cancelAnimationFrame(introReq);
-        introReq = null;
-      }
-    }
-
     function accuracyColor(errRatio) {
       const t = Math.max(0, Math.min(1, errRatio * 3.6));
-      const hue = Math.round((1 - t) * 125); // 125 green -> 60 yellow -> 0 red
+      const hue = Math.round((1 - t) * 125);
       return `hsl(${hue}, 96%, 52%)`;
     }
 
@@ -772,7 +919,6 @@
       circleMode = 'intro';
       drawing = false;
       points = [];
-      finalScore = null;
       introEl.classList.remove('hidden');
       document.getElementById('circleStatus').textContent = 'לחץ GO כדי להתחיל';
       animateIntro();
@@ -796,18 +942,11 @@
         for (let i = 0; i < steps; i++) {
           const a0 = start + (i / steps) * rib.len;
           const a1 = start + ((i + 1) / steps) * rib.len;
-          const wobble0 = Math.sin(a0 * 2 + introTime * 1.6) * 14;
-          const wobble1 = Math.sin(a1 * 2 + introTime * 1.6) * 14;
-          const r0 = rib.r + wobble0;
-          const r1 = rib.r + wobble1;
-
-          const x0 = cx + Math.cos(a0) * r0;
-          const y0 = cy + Math.sin(a0) * r0;
-          const x1 = cx + Math.cos(a1) * r1;
-          const y1 = cy + Math.sin(a1) * r1;
-
+          const r0 = rib.r + Math.sin(a0 * 2 + introTime * 1.6) * 14;
+          const r1 = rib.r + Math.sin(a1 * 2 + introTime * 1.6) * 14;
           const ratio = i / steps;
           const hue = Math.round(125 - ratio * 125);
+
           cCtx.save();
           cCtx.strokeStyle = `hsla(${hue}, 98%, 52%, ${0.25 + ratio * 0.72})`;
           cCtx.shadowColor = `hsl(${hue}, 98%, 52%)`;
@@ -815,13 +954,12 @@
           cCtx.lineWidth = rib.w * (0.45 + ratio * 0.85);
           cCtx.lineCap = 'round';
           cCtx.beginPath();
-          cCtx.moveTo(x0, y0);
-          cCtx.lineTo(x1, y1);
+          cCtx.moveTo(cx + Math.cos(a0) * r0, cy + Math.sin(a0) * r0);
+          cCtx.lineTo(cx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1);
           cCtx.stroke();
           cCtx.restore();
         }
       }
-
       introReq = requestAnimationFrame(animateIntro);
     }
 
@@ -830,7 +968,6 @@
       circleMode = 'ready';
       drawing = false;
       points = [];
-      finalScore = null;
       introEl.classList.add('hidden');
       drawCenterDot();
       document.getElementById('circleStatus').textContent = 'לחץ וגרור סביב הנקודה כדי לצייר עיגול';
@@ -877,8 +1014,7 @@
 
       const radii = points.map(pt => Math.hypot(pt.x - cx, pt.y - cy));
       const avg = radii.reduce((a, b) => a + b, 0) / radii.length || 1;
-      const errRatio = Math.abs(Math.hypot(p.x - cx, p.y - cy) - avg) / avg;
-      const color = accuracyColor(errRatio);
+      const color = accuracyColor(Math.abs(Math.hypot(p.x - cx, p.y - cy) - avg) / avg);
 
       cCtx.save();
       cCtx.strokeStyle = color;
@@ -908,14 +1044,12 @@
       const variance = radii.reduce((a, b) => a + Math.abs(b - avg), 0) / radii.length;
       const closeGap = Math.hypot(points[0].x - points[points.length - 1].x, points[0].y - points[points.length - 1].y);
       const score = Number(Math.max(0, Math.min(99.9, 100 - (variance / avg) * 180 - (closeGap / avg) * 15)).toFixed(1));
-      finalScore = score;
       circleMode = 'result';
 
       drawCenterDot();
       for (let i = 1; i < points.length; i++) {
         const p0 = points[i - 1], p1 = points[i];
-        const err = Math.abs(Math.hypot(p1.x - cx, p1.y - cy) - avg) / avg;
-        const col = accuracyColor(err);
+        const col = accuracyColor(Math.abs(Math.hypot(p1.x - cx, p1.y - cy) - avg) / avg);
         cCtx.save();
         cCtx.strokeStyle = col;
         cCtx.shadowColor = col;
@@ -955,11 +1089,7 @@
     // ==================== 2. דינוזאור רץ ====================
     const dCanvas = document.getElementById('dinoCanvas');
     const dCtx = dCanvas.getContext('2d');
-    let dinoReq = null, dinoRunning = false;
-    let dino = { x: 60, y: 170, w: 34, h: 40, vy: 0, grounded: true };
-    let obstacles = [], dinoScore = 0, dinoSpeed = 6, frameCount = 0;
 
-    function stopDinoLoop() { dinoRunning = false; if (dinoReq) cancelAnimationFrame(dinoReq); }
     function drawDinoStatic() {
       stopDinoLoop();
       dino = { x: 60, y: 170, w: 34, h: 40, vy: 0, grounded: true };
@@ -967,12 +1097,20 @@
       renderDino();
       document.getElementById('dinoStatus').textContent = 'לחץ על מקש רווח או על המסך כדי להתחיל ולקפוץ';
     }
-    function startDino() { drawDinoStatic(); dinoRunning = true; document.getElementById('dinoStatus').textContent = 'ניקוד: 0'; dinoLoop(); }
+
+    function startDino() {
+      drawDinoStatic();
+      dinoRunning = true;
+      document.getElementById('dinoStatus').textContent = 'ניקוד: 0';
+      dinoLoop();
+    }
+
     function jumpDino() {
       if (!document.getElementById('game-dino').classList.contains('active')) return;
       if (!dinoRunning) { startDino(); return; }
       if (dino.grounded) { dino.vy = -13; dino.grounded = false; }
     }
+
     function dinoLoop() {
       if (!dinoRunning) return;
       frameCount++;
@@ -998,6 +1136,7 @@
       renderDino();
       dinoReq = requestAnimationFrame(dinoLoop);
     }
+
     function renderDino() {
       dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
       dCtx.strokeStyle = '#475569'; dCtx.lineWidth = 2;
@@ -1006,6 +1145,7 @@
       dCtx.fillStyle = '#0f172a'; dCtx.fillRect(dino.x + 22, dino.y + 8, 5, 5);
       dCtx.fillStyle = '#22c55e'; obstacles.forEach(obs => dCtx.fillRect(obs.x, obs.y, obs.w, obs.h));
     }
+
     dCanvas.addEventListener('mousedown', jumpDino);
     dCanvas.addEventListener('touchstart', e => { e.preventDefault(); jumpDino(); }, { passive: false });
     window.addEventListener('keydown', e => {
@@ -1015,39 +1155,59 @@
     });
 
     // ==================== 3. זמן תגובה ====================
-    let reactionState = 'idle', reactionTimer = null, reactionStart = 0;
     function resetReaction() {
-      clearTimeout(reactionTimer); reactionState = 'idle';
+      clearTimeout(reactionTimer);
+      reactionState = 'idle';
       const box = document.getElementById('reactionBox');
-      box.className = 'reaction-box'; box.textContent = 'לחץ כאן כדי להתחיל';
+      box.className = 'reaction-box';
+      box.textContent = 'לחץ כאן כדי להתחיל';
       document.getElementById('reactionStatus').textContent = 'כשיהיה אדום — המתן. כשיהיה ירוק — לחץ!';
     }
+
     function handleReactionClick() {
-      const box = document.getElementById('reactionBox'), status = document.getElementById('reactionStatus');
+      const box = document.getElementById('reactionBox');
+      const status = document.getElementById('reactionStatus');
       if (reactionState === 'idle') {
-        reactionState = 'waiting'; box.className = 'reaction-box waiting'; box.textContent = 'המתן לירוק...';
-        reactionTimer = setTimeout(() => { reactionState = 'ready'; reactionStart = performance.now(); box.className = 'reaction-box ready'; box.textContent = 'לחץ עכשיו!'; }, 1500 + Math.random() * 3000);
+        reactionState = 'waiting';
+        box.className = 'reaction-box waiting';
+        box.textContent = 'המתן לירוק...';
+        reactionTimer = setTimeout(() => {
+          reactionState = 'ready';
+          reactionStart = performance.now();
+          box.className = 'reaction-box ready';
+          box.textContent = 'לחץ עכשיו!';
+        }, 1500 + Math.random() * 3000);
       } else if (reactionState === 'waiting') {
-        clearTimeout(reactionTimer); reactionState = 'idle'; box.className = 'reaction-box'; box.textContent = 'מוקדם מדי! נסה שוב'; status.textContent = 'לחצת לפני שהפך לירוק';
+        clearTimeout(reactionTimer);
+        reactionState = 'idle';
+        box.className = 'reaction-box';
+        box.textContent = 'מוקדם מדי! נסה שוב';
+        status.textContent = 'לחצת לפני שהפך לירוק';
       } else {
         const diff = Math.round(performance.now() - reactionStart);
-        reactionState = 'idle'; box.className = 'reaction-box'; box.textContent = `${diff} ms — לחץ לניסיון נוסף`;
+        reactionState = 'idle';
+        box.className = 'reaction-box';
+        box.textContent = `${diff} ms — לחץ לניסיון נוסף`;
         status.textContent = diff < 220 ? 'תגובה מטורפת!' : 'אחלה תוצאה!';
         recordScore('reaction', diff);
       }
     }
 
     // ==================== 4. מבחן קליקים ====================
-    let cpsClicks = 0, cpsTimeLeft = 5.0, cpsRunning = false, cpsFinished = false, cpsInterval = null;
     function resetCps() {
-      clearInterval(cpsInterval); cpsClicks = 0; cpsTimeLeft = 5.0; cpsRunning = false; cpsFinished = false;
-      document.getElementById('cpsTime').textContent = '5.0'; document.getElementById('cpsCount').textContent = '0';
-      document.getElementById('cpsArea').textContent = 'לחץ כאן מהר כדי להתחיל!'; document.getElementById('cpsStatus').textContent = '';
+      clearInterval(cpsInterval);
+      cpsClicks = 0; cpsTimeLeft = 5.0; cpsRunning = false; cpsFinished = false;
+      document.getElementById('cpsTime').textContent = '5.0';
+      document.getElementById('cpsCount').textContent = '0';
+      document.getElementById('cpsArea').textContent = 'לחץ כאן מהר כדי להתחיל!';
+      document.getElementById('cpsStatus').textContent = '';
     }
+
     function handleCpsClick() {
       if (cpsFinished) return;
       if (!cpsRunning) {
-        cpsRunning = true; document.getElementById('cpsArea').textContent = 'המשך ללחוץ!';
+        cpsRunning = true;
+        document.getElementById('cpsArea').textContent = 'המשך ללחוץ!';
         cpsInterval = setInterval(() => {
           cpsTimeLeft -= 0.1;
           if (cpsTimeLeft <= 0) {
