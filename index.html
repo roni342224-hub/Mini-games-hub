@@ -6,343 +6,279 @@
   <title>מיני-ארקייד | להעביר את הזמן</title>
   <style>
     :root {
-      --bg-1: #070b18;
-      --bg-2: #111836;
-      --card: rgba(20, 29, 58, 0.78);
-      --border: rgba(148, 163, 184, 0.18);
+      --bg: #070b16;
+      --panel: rgba(15, 23, 46, 0.86);
+      --panel-2: rgba(23, 35, 68, 0.78);
+      --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
+      --cyan: #38bdf8;
+      --violet: #a855f7;
+      --pink: #ec4899;
+      --emerald: #22c55e;
+      --amber: #f59e0b;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
     body {
       min-height: 100vh;
       color: var(--text);
       background:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.18), transparent 42%),
-        linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 65%, #04060d 100%);
-      padding: 28px 18px 50px;
-      display: flex;
-      justify-content: center;
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 100%, rgba(236, 72, 153, 0.1), transparent 45%),
+        var(--bg);
     }
 
-    .container {
-      width: 100%;
-      max-width: 1120px;
-    }
-
-    /* Welcome / Name Screen */
-    .welcome-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .app-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      min-height: 100vh;
+      gap: 20px;
       padding: 20px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.2), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.22), transparent 45%),
-        rgba(4, 6, 13, 0.94);
-      backdrop-filter: blur(18px);
+      max-width: 1480px;
+      margin: 0 auto;
     }
 
-    .welcome-card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      border-radius: 26px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    @media (max-width: 1040px) {
+      .app-shell { grid-template-columns: 1fr; }
     }
 
-    .welcome-icon {
-      font-size: 3.4rem;
-      margin-bottom: 10px;
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
     }
 
-    .welcome-card h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6);
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 22px;
+      backdrop-filter: blur(14px);
+    }
+
+    .brand h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
     }
 
-    .welcome-card p {
-      color: var(--muted);
-      font-size: 0.98rem;
-      margin-bottom: 22px;
-      line-height: 1.5;
-    }
+    .brand p { color: var(--muted); font-size: 0.92rem; margin-top: 2px; }
 
-    .welcome-input {
-      width: 100%;
-      background: rgba(2, 6, 23, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: var(--text);
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-size: 1.05rem;
-      text-align: center;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    .welcome-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
-    }
-
-    .welcome-btn {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.12s, filter 0.15s;
-    }
-
-    .welcome-btn:hover { filter: brightness(1.08); }
-    .welcome-btn:active { transform: scale(0.98); }
-
-    header {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .brand-pill {
-      display: inline-flex;
+    .user-controls {
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      padding: 6px 14px;
+    }
+
+    .user-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #7dd3fc;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-    }
-
-    header h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
-    }
-
-    header p {
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
-
-    .player-bar {
-      margin: 18px auto 0;
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 16px;
-    }
-
-    .player-name-pill {
-      color: #7dd3fc;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
-    .grid {
+    .btn {
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover { background: rgba(51, 65, 85, 0.95); border-color: rgba(148, 163, 184, 0.45); }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-play {
+      background: linear-gradient(135deg, var(--cyan), #6366f1);
+      border: none;
+      color: #fff;
+    }
+
+    .btn-play:hover { filter: brightness(1.1); }
+
+    /* Games Grid */
+    .games-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
-    @media (max-width: 980px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 640px) {
+      .games-grid { grid-template-columns: 1fr; }
     }
 
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
+    .game-card {
       position: relative;
-      background: var(--card);
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px 18px 18px;
+      border-radius: 24px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
+      gap: 14px;
       backdrop-filter: blur(14px);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
       overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
 
-    .card::before {
+    .game-card::before {
       content: "";
       position: absolute;
       inset: 0 0 auto 0;
       height: 4px;
-      background: var(--card-accent, linear-gradient(90deg, #38bdf8, #a855f7));
-      opacity: 0.9;
+      background: var(--accent);
     }
 
-    .card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(125, 211, 252, 0.45);
-      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.65);
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.5);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.65);
     }
 
-    .card-play {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: inherit;
-      cursor: pointer;
+    .card-top {
       display: flex;
-      flex-direction: column;
       align-items: center;
+      gap: 14px;
     }
 
-    .icon-wrap {
-      width: 66px;
-      height: 66px;
-      border-radius: 18px;
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
       display: grid;
       place-items: center;
-      font-size: 2.1rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      margin-bottom: 14px;
+      font-size: 2rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
     }
 
-    .card h2 { font-size: 1.22rem; margin-bottom: 6px; }
+    .card-title { font-size: 1.3rem; font-weight: 800; }
+    .card-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.45;
-      min-height: 40px;
-      margin-bottom: 14px;
-    }
-
-    .badge {
-      display: inline-flex;
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: #7dd3fc;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .mini-lb {
-      width: 100%;
       background: rgba(2, 6, 23, 0.55);
       border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 14px;
-      padding: 10px 12px;
-      text-align: right;
-      margin-bottom: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
     }
-
-    .mini-lb-title {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .mini-lb-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      padding: 3px 0;
-      border-bottom: 1px dashed rgba(148, 163, 184, 0.1);
-    }
-
-    .mini-lb-row:last-child { border-bottom: none; }
 
     .card-actions {
-      width: 100%;
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 8px;
+      gap: 10px;
       margin-top: auto;
     }
 
-    .btn {
-      background: rgba(51, 65, 85, 0.85);
-      color: var(--text);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s, transform 0.1s;
+    /* Right Sidebar (in RTL: visual right, user asked "בצד שמאל" -> let's put sidebar on left with order!) */
+    .sidebar {
+      order: -1; /* מציג את סרגל הטופ בצד שמאל של המסך */
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      backdrop-filter: blur(14px);
+      height: fit-content;
+      position: sticky;
+      top: 20px;
     }
 
-    .btn:hover { background: rgba(71, 85, 105, 0.95); }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: linear-gradient(135deg, #38bdf8, #6366f1); border: none; }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-ghost { background: rgba(15, 23, 42, 0.7); font-size: 0.83rem; padding: 9px 12px; }
+    @media (max-width: 1040px) {
+      .sidebar { order: 2; position: static; }
+    }
 
-    .game-view {
-      display: none;
-      background: rgba(15, 23, 42, 0.86);
+    .sidebar h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sidebar-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      color: #fff;
+      border-color: var(--cyan);
+    }
+
+    .lb-list { display: flex; flex-direction: column; gap: 8px; }
+
+    .lb-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .lb-rank { font-weight: 800; margin-left: 8px; }
+
+    /* Game View */
+    .game-stage {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 24px;
       text-align: center;
       backdrop-filter: blur(14px);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .game-view.active { display: block; }
-
-    .top-bar {
+    .stage-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 20px;
     }
 
     canvas {
       background: #020617;
-      border: 2px solid rgba(148, 163, 184, 0.22);
+      border: 2px solid var(--border);
       border-radius: 16px;
       max-width: 100%;
       touch-action: none;
@@ -350,26 +286,19 @@
       margin: 0 auto 14px;
     }
 
-    .circle-stage {
+    .circle-box {
       position: relative;
-      width: 520px;
+      width: 500px;
       max-width: 100%;
       aspect-ratio: 1 / 1;
       margin: 0 auto 14px;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 2px solid rgba(148, 163, 184, 0.22);
-      background: radial-gradient(circle at center, #18181b 0%, #0d0d0f 75%);
+      border: 2px solid var(--border);
+      background: radial-gradient(circle at center, #1b1b22 0%, #0b0b0e 78%);
     }
 
-    .circle-stage canvas {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      border: none;
-      border-radius: 0;
-      background: transparent;
-    }
+    .circle-box canvas { width: 100%; height: 100%; margin: 0; border: none; border-radius: 0; background: transparent; }
 
     .circle-intro {
       position: absolute;
@@ -381,576 +310,483 @@
       gap: 16px;
       z-index: 3;
       pointer-events: none;
-      padding: 20px;
     }
 
     .circle-title {
-      color: #f8fafc;
-      font-size: clamp(1.3rem, 3.6vw, 2.05rem);
+      font-size: clamp(1.4rem, 3.5vw, 2.1rem);
       font-weight: 900;
-      line-height: 1.15;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
       transform: skewX(-6deg);
-    }
-
-    .circle-title em {
-      font-style: italic;
-      font-size: 1.18em;
-      letter-spacing: 0.5px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
     }
 
     .circle-go {
       pointer-events: auto;
-      width: 74px;
-      height: 74px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       border: none;
-      background: #f8fafc;
+      background: #fff;
       color: #09090b;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 0 28px rgba(255, 255, 255, 0.35);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.45);
     }
 
-    .circle-go:hover {
-      transform: scale(1.08);
-      box-shadow: 0 0 38px rgba(255, 255, 255, 0.55);
-    }
+    .status-line { font-size: 1.15rem; font-weight: 700; min-height: 30px; color: #e2e8f0; }
 
-    .circle-go:active { transform: scale(0.95); }
-
-    .status {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 10px 0 18px;
-      min-height: 30px;
-      color: #e2e8f0;
-    }
-
-    .game-lb {
-      max-width: 620px;
-      margin: 0 auto;
-      background: rgba(2, 6, 23, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      text-align: right;
-    }
-
-    .game-lb h3 {
-      font-size: 0.98rem;
-      margin-bottom: 10px;
-      color: #cbd5e1;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .lb-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.9rem;
-    }
-
-    .lb-table th, .lb-table td {
-      padding: 7px 8px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    .lb-table th { color: var(--muted); font-weight: 600; }
-
-    .reaction-box {
+    .reaction-pad {
       width: 100%;
       height: 270px;
       border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.55rem;
-      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      font-weight: 900;
       cursor: pointer;
       user-select: none;
       background: #1e293b;
-      transition: background 0.15s;
       margin-bottom: 14px;
-      padding: 20px;
     }
 
-    .reaction-box.waiting { background: #b91c1c; }
-    .reaction-box.ready { background: #15803d; }
+    .reaction-pad.wait { background: #b91c1c; }
+    .reaction-pad.go { background: #15803d; }
 
-    .cps-area {
+    .cps-pad {
       width: 100%;
       height: 230px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #1e293b, #312e81);
-      border: 2px solid #6366f1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      font-weight: 900;
       cursor: pointer;
       user-select: none;
+      background: linear-gradient(135deg, #1e293b, #312e81);
+      border: 2px solid #6366f1;
       margin: 14px 0;
     }
 
-    .stats-row {
-      display: flex;
-      justify-content: center;
-      gap: 24px;
-      font-size: 1.08rem;
-      color: #cbd5e1;
-    }
-
-    .modal-backdrop {
+    /* Name Modal */
+    .name-modal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.76);
+      z-index: 200;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 50;
+      padding: 20px;
     }
 
-    .modal-backdrop.open { display: flex; }
+    .name-modal.open { display: flex; }
 
-    .modal {
+    .name-card {
       width: 100%;
-      max-width: 520px;
+      max-width: 420px;
       background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      text-align: right;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 24px;
+      padding: 30px 24px;
+      text-align: center;
     }
 
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
+    .name-card h2 { font-size: 1.7rem; margin-bottom: 8px; }
+    .name-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+
+    .name-input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #020617;
+      color: var(--text);
+      font-size: 1.05rem;
+      text-align: center;
+      margin-bottom: 12px;
+      outline: none;
     }
+
+    .name-input:focus { border-color: var(--cyan); }
 
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <!-- מסך פתיחה לבחירת שם -->
-  <div id="welcomeScreen" class="welcome-screen hidden">
-    <div class="welcome-card">
-      <div class="welcome-icon">🎮</div>
-      <h1>ברוך הבא למיני-ארקייד</h1>
-      <p>בחר את השם שיופיע בטבלת השיאים. השם נשמר אוטומטית בדפדפן גם אם תצא ותחזור.</p>
-      <input id="welcomeNameInput" class="welcome-input" type="text" maxlength="20" placeholder="הקלד את השם שלך..." />
-      <button class="welcome-btn" onclick="submitWelcomeName()">כניסה למשחקים ←</button>
+  <!-- מסך בחירת שם -->
+  <div id="nameModal" class="name-modal">
+    <div class="name-card">
+      <div style="font-size:3rem;margin-bottom:6px;">🎮</div>
+      <h2>בחר שם שחקן</h2>
+      <p>השם יישמר בדפדפן שלך גם כשתצא ותחזור, ויופיע בטופ.</p>
+      <input id="nameInput" class="name-input" type="text" maxlength="20" placeholder="הקלד שם..." />
+      <button id="saveNameBtn" class="btn btn-play" style="width:100%;padding:13px;" type="button">שמור והמשך ←</button>
     </div>
   </div>
 
-  <div class="container">
-    <header>
-      <div class="brand-pill">✨ מהדורה משודרגת • דירוג מהגבוה לנמוך</div>
-      <h1>🎮 מיני-ארקייד</h1>
-      <p>משחקים מהירים להעביר את הזמן כשמשעמם</p>
-
-      <div class="player-bar">
-        <span>מחובר בתור: <span id="currentPlayerLabel" class="player-name-pill">אורח</span></span>
-        <button class="btn btn-ghost" onclick="openWelcomeScreen()">החלף שם</button>
-        <button class="btn btn-ghost" onclick="clearAllScores()">אפס דירוגים</button>
+  <div class="app-shell">
+    <!-- סרגל טופ קבוע בצד שמאל -->
+    <aside class="sidebar">
+      <h2>
+        <span>🏆 לוח טופ</span>
+        <span id="sidebarOrderLabel" style="font-size:0.75rem;color:var(--muted);">גבוה ← נמוך</span>
+      </h2>
+      <div class="sidebar-tabs" id="sidebarTabs">
+        <button class="tab-btn active" data-lb="circle" type="button">⭕ עיגול</button>
+        <button class="tab-btn" data-lb="dino" type="button">🦖 דינוזאור</button>
+        <button class="tab-btn" data-lb="reaction" type="button">⚡ תגובה</button>
+        <button class="tab-btn" data-lb="cps" type="button">🖱️ קליקים</button>
       </div>
-    </header>
+      <div id="sidebarList" class="lb-list"></div>
+    </aside>
 
-    <div id="menu" class="grid">
-      <div class="card" style="--card-accent: linear-gradient(90deg, #22c55e, #eab308, #ef4444);">
-        <button class="card-play" onclick="openGame('circle')">
-          <div class="icon-wrap">⭕</div>
-          <h2>צייר עיגול מושלם</h2>
-          <p>נסה לצייר את העיגול הכי מדויק שאתה יכול</p>
-          <span class="badge" id="best-circle">שיא: --%</span>
-        </button>
-        <div class="mini-lb" id="mini-circle"></div>
-        <div class="card-actions">
-          <button class="btn btn-primary" onclick="openGame('circle')">שחק</button>
-          <button class="btn btn-ghost" onclick="openLeaderboardModal('circle')">טופ</button>
+    <!-- אזור מרכזי -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="brand">
+          <h1>🎮 מיני-ארקייד</h1>
+          <p>משחקים מהירים להעביר את הזמן • דירוג ממוין מלא</p>
         </div>
-      </div>
-
-      <div class="card" style="--card-accent: linear-gradient(90deg, #22c55e, #38bdf8);">
-        <button class="card-play" onclick="openGame('dino')">
-          <div class="icon-wrap">🦖</div>
-          <h2>דינוזאור רץ</h2>
-          <p>קפוץ מעל הקקטוסים עם רווח או לחיצה על המסך</p>
-          <span class="badge" id="best-dino">שיא: 0</span>
-        </button>
-        <div class="mini-lb" id="mini-dino"></div>
-        <div class="card-actions">
-          <button class="btn btn-primary" onclick="openGame('dino')">שחק</button>
-          <button class="btn btn-ghost" onclick="openLeaderboardModal('dino')">טופ</button>
+        <div class="user-controls">
+          <span class="user-pill">שחקן: <strong id="playerBadge">אורח</strong></span>
+          <button id="changeNameBtn" class="btn" type="button">החלף שם</button>
+          <button id="resetScoresBtn" class="btn" type="button">אפס דירוגים</button>
         </div>
-      </div>
+      </header>
 
-      <div class="card" style="--card-accent: linear-gradient(90deg, #f59e0b, #ef4444);">
-        <button class="card-play" onclick="openGame('reaction')">
-          <div class="icon-wrap">⚡</div>
-          <h2>מבחן זמן תגובה</h2>
-          <p>לחץ הכי מהר ברגע שהמסך הופך לירוק (הכי מהיר בראש)</p>
-          <span class="badge" id="best-reaction">שיא: -- ms</span>
-        </button>
-        <div class="mini-lb" id="mini-reaction"></div>
-        <div class="card-actions">
-          <button class="btn btn-primary" onclick="openGame('reaction')">שחק</button>
-          <button class="btn btn-ghost" onclick="openLeaderboardModal('reaction')">טופ</button>
+      <!-- תפריט המשחקים -->
+      <section id="menuView" class="games-grid">
+        <article class="game-card" style="--accent:linear-gradient(90deg,#22c55e,#eab308,#ef4444);">
+          <div class="card-top">
+            <div class="card-icon">⭕</div>
+            <div>
+              <h2 class="card-title">צייר עיגול מושלם</h2>
+              <p class="card-desc">צייר עיגול מדויק סביב המרכז וקבל אחוזי דיוק זוהרים.</p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span>שיא מוביל</span>
+            <strong id="best-circle">--%</strong>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-play play-btn" data-game="circle" type="button">שחק</button>
+            <button class="btn tab-jump" data-lb="circle" type="button">טופ</button>
+          </div>
+        </article>
+
+        <article class="game-card" style="--accent:linear-gradient(90deg,#22c55e,#38bdf8);">
+          <div class="card-top">
+            <div class="card-icon">🦖</div>
+            <div>
+              <h2 class="card-title">דינוזאור רץ</h2>
+              <p class="card-desc">קפוץ מעל המכשולים עם מקש רווח או לחיצה על המסך.</p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span>שיא מוביל</span>
+            <strong id="best-dino">0</strong>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-play play-btn" data-game="dino" type="button">שחק</button>
+            <button class="btn tab-jump" data-lb="dino" type="button">טופ</button>
+          </div>
+        </article>
+
+        <article class="game-card" style="--accent:linear-gradient(90deg,#f59e0b,#ef4444);">
+          <div class="card-top">
+            <div class="card-icon">⚡</div>
+            <div>
+              <h2 class="card-title">מבחן זמן תגובה</h2>
+              <p class="card-desc">לחץ ברגע שהמסך הופך לירוק — הכי מהיר בראש הטופ.</p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span>שיא מוביל</span>
+            <strong id="best-reaction">-- ms</strong>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-play play-btn" data-game="reaction" type="button">שחק</button>
+            <button class="btn tab-jump" data-lb="reaction" type="button">טופ</button>
+          </div>
+        </article>
+
+        <article class="game-card" style="--accent:linear-gradient(90deg,#6366f1,#38bdf8);">
+          <div class="card-top">
+            <div class="card-icon">🖱️</div>
+            <div>
+              <h2 class="card-title">מבחן קליקים (CPS)</h2>
+              <p class="card-desc">כמה קליקים לשנייה תצליח להשיג ב-5 שניות?</p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span>שיא מוביל</span>
+            <strong id="best-cps">0 CPS</strong>
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-play play-btn" data-game="cps" type="button">שחק</button>
+            <button class="btn tab-jump" data-lb="cps" type="button">טופ</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- במה 1: עיגול מושלם -->
+      <section id="stage-circle" class="game-stage hidden">
+        <div class="stage-head">
+          <button class="btn back-btn" type="button">← חזרה לתפריט</button>
+          <h2>⭕ צייר עיגול מושלם</h2>
+          <button id="circleGoResetBtn" class="btn btn-play" type="button">מסך GO</button>
         </div>
-      </div>
-
-      <div class="card" style="--card-accent: linear-gradient(90deg, #6366f1, #38bdf8);">
-        <button class="card-play" onclick="openGame('cps')">
-          <div class="icon-wrap">🖱️</div>
-          <h2>מבחן קליקים (CPS)</h2>
-          <p>כמה קליקים תצליח לעשות ב-5 שניות?</p>
-          <span class="badge" id="best-cps">שיא: 0 CPS</span>
-        </button>
-        <div class="mini-lb" id="mini-cps"></div>
-        <div class="card-actions">
-          <button class="btn btn-primary" onclick="openGame('cps')">שחק</button>
-          <button class="btn btn-ghost" onclick="openLeaderboardModal('cps')">טופ</button>
+        <div class="circle-box">
+          <canvas id="circleCanvas" width="500" height="500"></canvas>
+          <div id="circleIntro" class="circle-intro">
+            <div class="circle-title">Can you draw a <em>PERFECT</em> CIRCLE ?</div>
+            <button id="circleGoBtn" class="circle-go" type="button">GO</button>
+          </div>
         </div>
-      </div>
-    </div>
+        <div id="circleStatus" class="status-line">לחץ GO כדי להתחיל</div>
+      </section>
 
-    <!-- משחק 1: עיגול מושלם -->
-    <div id="game-circle" class="game-view">
-      <div class="top-bar">
-        <button class="btn" onclick="goHome()">← חזרה לתפריט</button>
-        <h2>⭕ צייר עיגול מושלם</h2>
-        <button class="btn btn-primary" onclick="resetCircleIntro()">מסך GO</button>
-      </div>
-      <div class="circle-stage">
-        <canvas id="circleCanvas" width="520" height="520"></canvas>
-        <div id="circleIntro" class="circle-intro">
-          <div class="circle-title">Can you draw a<br><em>PERFECT</em> CIRCLE ?</div>
-          <button class="circle-go" onclick="startCircleGame()">GO</button>
+      <!-- במה 2: דינוזאור -->
+      <section id="stage-dino" class="game-stage hidden">
+        <div class="stage-head">
+          <button class="btn back-btn" type="button">← חזרה לתפריט</button>
+          <h2>🦖 דינוזאור רץ</h2>
+          <button id="dinoRestartBtn" class="btn btn-play" type="button">התחל מחדש</button>
         </div>
-      </div>
-      <div class="status" id="circleStatus">לחץ GO כדי להתחיל</div>
-      <div class="game-lb" id="lb-circle"></div>
-    </div>
+        <canvas id="dinoCanvas" width="760" height="240"></canvas>
+        <div id="dinoStatus" class="status-line">לחץ רווח או על המסך לקפיצה</div>
+      </section>
 
-    <!-- משחק 2: דינוזאור רץ -->
-    <div id="game-dino" class="game-view">
-      <div class="top-bar">
-        <button class="btn" onclick="goHome()">← חזרה לתפריט</button>
-        <h2>🦖 דינוזאור רץ</h2>
-        <button class="btn btn-primary" onclick="startDino()">התחל מחדש</button>
-      </div>
-      <canvas id="dinoCanvas" width="760" height="240"></canvas>
-      <div class="status" id="dinoStatus">לחץ על מקש רווח או על המשחק כדי להתחיל ולקפוץ</div>
-      <div class="game-lb" id="lb-dino"></div>
-    </div>
+      <!-- במה 3: זמן תגובה -->
+      <section id="stage-reaction" class="game-stage hidden">
+        <div class="stage-head">
+          <button class="btn back-btn" type="button">← חזרה לתפריט</button>
+          <h2>⚡ מבחן זמן תגובה</h2>
+          <div style="width:110px;"></div>
+        </div>
+        <div id="reactionPad" class="reaction-pad">לחץ כאן כדי להתחיל</div>
+        <div id="reactionStatus" class="status-line">אדום = המתן • ירוק = לחץ</div>
+      </section>
 
-    <!-- משחק 3: זמן תגובה -->
-    <div id="game-reaction" class="game-view">
-      <div class="top-bar">
-        <button class="btn" onclick="goHome()">← חזרה לתפריט</button>
-        <h2>⚡ מבחן זמן תגובה</h2>
-        <div style="width:110px;"></div>
-      </div>
-      <div id="reactionBox" class="reaction-box" onclick="handleReactionClick()">לחץ כאן כדי להתחיל</div>
-      <div class="status" id="reactionStatus">כשיהיה אדום — המתן. כשיהיה ירוק — לחץ!</div>
-      <div class="game-lb" id="lb-reaction"></div>
-    </div>
-
-    <!-- משחק 4: מבחן קליקים -->
-    <div id="game-cps" class="game-view">
-      <div class="top-bar">
-        <button class="btn" onclick="goHome()">← חזרה לתפריט</button>
-        <h2>🖱️ מבחן קליקים</h2>
-        <button class="btn btn-primary" onclick="resetCps()">איפוס</button>
-      </div>
-      <div class="stats-row">
-        <div>זמן שנותר: <strong id="cpsTime">5.0</strong> שניות</div>
-        <div>קליקים: <strong id="cpsCount">0</strong></div>
-      </div>
-      <div id="cpsArea" class="cps-area" onclick="handleCpsClick()">לחץ כאן מהר כדי להתחיל!</div>
-      <div class="status" id="cpsStatus"></div>
-      <div class="game-lb" id="lb-cps"></div>
-    </div>
-  </div>
-
-  <div id="lbModal" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="modal">
-      <div class="modal-head">
-        <h3 id="modalTitle">טופ דירוג</h3>
-        <button class="btn btn-ghost" onclick="closeModal()">✕</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
+      <!-- במה 4: קליקים -->
+      <section id="stage-cps" class="game-stage hidden">
+        <div class="stage-head">
+          <button class="btn back-btn" type="button">← חזרה לתפריט</button>
+          <h2>🖱️ מבחן קליקים</h2>
+          <button id="cpsResetBtn" class="btn btn-play" type="button">איפוס</button>
+        </div>
+        <div style="display:flex;justify-content:center;gap:24px;margin-bottom:8px;">
+          <span>זמן: <strong id="cpsTime">5.0</strong>s</span>
+          <span>קליקים: <strong id="cpsCount">0</strong></span>
+        </div>
+        <div id="cpsPad" class="cps-pad">לחץ כאן מהר כדי להתחיל!</div>
+        <div id="cpsStatus" class="status-line"></div>
+      </section>
+    </main>
   </div>
 
   <script>
     const META = {
-      circle:   { title: 'צייר עיגול מושלם', unit: '%', asc: false },
-      dino:     { title: 'דינוזאור רץ', unit: ' נק׳', asc: false },
-      reaction: { title: 'מבחן זמן תגובה', unit: ' ms', asc: true },
-      cps:      { title: 'מבחן קליקים', unit: ' CPS', asc: false }
+      circle:   { title: 'עיגול מושלם', unit: '%', asc: false },
+      dino:     { title: 'דינוזאור', unit: ' נק׳', asc: false },
+      reaction: { title: 'זמן תגובה', unit: ' ms', asc: true },
+      cps:      { title: 'קליקים', unit: ' CPS', asc: false }
     };
 
-    const STORAGE_KEY = 'mini_arcade_leaderboards_v1';
-    const NAME_KEY = 'mini_arcade_player_name';
+    const NAME_KEY = 'arcade_player_name_v2';
+    const SCORES_KEY = 'arcade_scores_v2';
 
-    // אתחול מוקדם של כל המשתנים כדי למנוע שגיאות TDZ בעת כניסה למשחקים
-    let introReq = null;
-    let introTime = 0;
-    let circleMode = 'intro';
+    let activeLb = 'circle';
+    let introRaf = null;
+    let introT = 0;
+    let circleState = 'intro';
     let drawing = false;
-    let points = [];
+    let pts = [];
 
-    let dinoReq = null;
+    let dinoRaf = null;
     let dinoRunning = false;
     let dino = { x: 60, y: 170, w: 34, h: 40, vy: 0, grounded: true };
     let obstacles = [];
     let dinoScore = 0;
     let dinoSpeed = 6;
-    let frameCount = 0;
+    let dinoFrame = 0;
 
-    let reactionState = 'idle';
-    let reactionTimer = null;
-    let reactionStart = 0;
+    let rxState = 'idle';
+    let rxTimer = null;
+    let rxStart = 0;
 
-    let cpsClicks = 0;
-    let cpsTimeLeft = 5.0;
+    let cpsCount = 0;
+    let cpsLeft = 5.0;
     let cpsRunning = false;
-    let cpsFinished = false;
-    let cpsInterval = null;
+    let cpsDone = false;
+    let cpsTimer = null;
 
-    // מסך פתיחה ושם שחקן
-    const welcomeScreen = document.getElementById('welcomeScreen');
-    const welcomeInput = document.getElementById('welcomeNameInput');
-    const currentPlayerLabel = document.getElementById('currentPlayerLabel');
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
 
-    function getPlayerName() {
+    function getName() {
       return (localStorage.getItem(NAME_KEY) || '').trim();
     }
 
-    function updatePlayerLabel() {
-      currentPlayerLabel.textContent = getPlayerName() || 'אורח';
+    function openNameModal() {
+      const input = document.getElementById('nameInput');
+      input.value = getName();
+      document.getElementById('nameModal').classList.add('open');
+      setTimeout(() => input.focus(), 40);
     }
 
-    function openWelcomeScreen() {
-      welcomeInput.value = getPlayerName();
-      welcomeScreen.classList.remove('hidden');
-      setTimeout(() => welcomeInput.focus(), 50);
+    function saveName() {
+      const val = (document.getElementById('nameInput').value || '').trim();
+      if (!val) { document.getElementById('nameInput').focus(); return; }
+      localStorage.setItem(NAME_KEY, val);
+      document.getElementById('playerBadge').textContent = val;
+      document.getElementById('nameModal').classList.remove('open');
     }
 
-    function submitWelcomeName() {
-      const name = (welcomeInput.value || '').trim();
-      if (!name) {
-        welcomeInput.focus();
-        return;
-      }
-      localStorage.setItem(NAME_KEY, name);
-      updatePlayerLabel();
-      welcomeScreen.classList.add('hidden');
-    }
-
-    welcomeInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submitWelcomeName();
-    });
-
-    if (!getPlayerName()) {
-      openWelcomeScreen();
-    } else {
-      updatePlayerLabel();
-    }
-
-    // טבלת שיאים
-    function loadBoards() {
+    function loadScores() {
       try {
-        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        const d = JSON.parse(localStorage.getItem(SCORES_KEY) || '{}');
         return {
-          circle: Array.isArray(parsed.circle) ? parsed.circle : [],
-          dino: Array.isArray(parsed.dino) ? parsed.dino : [],
-          reaction: Array.isArray(parsed.reaction) ? parsed.reaction : [],
-          cps: Array.isArray(parsed.cps) ? parsed.cps : []
+          circle: Array.isArray(d.circle) ? d.circle : [],
+          dino: Array.isArray(d.dino) ? d.dino : [],
+          reaction: Array.isArray(d.reaction) ? d.reaction : [],
+          cps: Array.isArray(d.cps) ? d.cps : []
         };
       } catch {
         return { circle: [], dino: [], reaction: [], cps: [] };
       }
     }
 
-    let boards = loadBoards();
+    let scores = loadScores();
 
-    function sortBoard(game, list) {
-      return [...list].sort((a, b) => META[game].asc ? a.value - b.value : b.value - a.value);
+    function sortList(game, arr) {
+      return [...arr].sort((a, b) => META[game].asc ? a.value - b.value : b.value - a.value);
     }
 
-    function recordScore(game, value) {
-      const name = getPlayerName() || 'אורח';
-      const now = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-      boards[game].push({ name, value: Number(value), time: now });
-      boards[game] = sortBoard(game, boards[game]).slice(0, 15);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(boards));
-      renderLeaderboards();
+    function addScore(game, value) {
+      const name = getName() || 'אורח';
+      scores[game].push({ name, value: Number(value) });
+      scores[game] = sortList(game, scores[game]).slice(0, 20);
+      localStorage.setItem(SCORES_KEY, JSON.stringify(scores));
+      renderBoards();
     }
 
-    function clearAllScores() {
-      boards = { circle: [], dino: [], reaction: [], cps: [] };
-      localStorage.removeItem(STORAGE_KEY);
-      renderLeaderboards();
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&':'&','<':'<','>':'>','"':'"',"'":''' }[m]));
-    }
-
-    function renderTableHtml(game, limit = 10) {
-      const list = sortBoard(game, boards[game]).slice(0, limit);
-      if (!list.length) {
-        return '<div style="color:#94a3b8;font-size:0.86rem;padding:6px 0;">אין עדיין תוצאות בקטגוריה הזו.</div>';
+    function renderBoards() {
+      for (const g of Object.keys(META)) {
+        const top = sortList(g, scores[g])[0]?.value;
+        const el = document.getElementById(`best-${g}`);
+        if (g === 'circle') el.textContent = top != null ? `${top}%` : '--%';
+        if (g === 'dino') el.textContent = `${top ?? 0}`;
+        if (g === 'reaction') el.textContent = top != null ? `${top} ms` : '-- ms';
+        if (g === 'cps') el.textContent = `${top ?? 0} CPS`;
       }
+
+      document.querySelectorAll('#sidebarTabs .tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.lb === activeLb);
+      });
+
+      document.getElementById('sidebarOrderLabel').textContent = META[activeLb].asc ? 'מהיר ← איטי' : 'גבוה ← נמוך';
+      const sorted = sortList(activeLb, scores[activeLb]);
+      const listEl = document.getElementById('sidebarList');
+
+      if (!sorted.length) {
+        listEl.innerHTML = '<div style="color:var(--muted);font-size:0.88rem;padding:8px;">אין עדיין תוצאות במשחק הזה.</div>';
+        return;
+      }
+
       const medals = ['🥇', '🥈', '🥉'];
-      const rows = list.map((row, idx) => `
-        <tr>
-          <td>${medals[idx] || '#' + (idx + 1)}</td>
-          <td>${escapeHtml(row.name)}</td>
-          <td><strong>${row.value}${META[game].unit}</strong></td>
-          <td style="color:#94a3b8;">${row.time || ''}</td>
-        </tr>
+      listEl.innerHTML = sorted.map((row, i) => `
+        <div class="lb-item">
+          <span><span class="lb-rank">${medals[i] || '#' + (i + 1)}</span>${esc(row.name)}</span>
+          <strong>${row.value}${META[activeLb].unit}</strong>
+        </div>
       `).join('');
-      return `<table class="lb-table"><thead><tr><th>#</th><th>שחקן</th><th>תוצאה</th><th>שעה</th></tr></thead><tbody>${rows}</tbody></table>`;
     }
 
-    function renderLeaderboards() {
-      for (const game of Object.keys(META)) {
-        const sorted = sortBoard(game, boards[game]);
-        const best = sorted[0]?.value;
-        const badge = document.getElementById(`best-${game}`);
-        if (game === 'circle') badge.textContent = best != null ? `שיא: ${best}%` : 'שיא: --%';
-        if (game === 'dino') badge.textContent = `שיא: ${best ?? 0}`;
-        if (game === 'reaction') badge.textContent = best != null ? `שיא: ${best} ms` : 'שיא: -- ms';
-        if (game === 'cps') badge.textContent = `שיא: ${best ?? 0} CPS`;
-
-        const mini = document.getElementById(`mini-${game}`);
-        const top3 = sorted.slice(0, 3);
-        mini.innerHTML = `
-          <div class="mini-lb-title"><span>טופ (${META[game].asc ? 'הכי מהיר' : 'הכי גבוה'})</span><span>${sorted.length} תוצאות</span></div>
-          ${top3.length ? top3.map((r, i) => `<div class="mini-lb-row"><span>${i + 1}. ${escapeHtml(r.name)}</span><strong>${r.value}${META[game].unit}</strong></div>`).join('') : '<div class="mini-lb-row" style="color:#94a3b8;">שחק כדי להיכנס לטופ</div>'}
-        `;
-
-        const gameLb = document.getElementById(`lb-${game}`);
-        if (gameLb) {
-          gameLb.innerHTML = `<h3><span>🏆 טופ דירוג — ${META[game].title}</span><span style="font-size:0.78rem;color:#94a3b8;">${META[game].asc ? 'מהמהיר לאיטי' : 'מהגבוה לנמוך'}</span></h3>${renderTableHtml(game, 10)}`;
-        }
-      }
-    }
-
-    function openLeaderboardModal(game) {
-      document.getElementById('modalTitle').textContent = `🏆 טופ — ${META[game].title}`;
-      document.getElementById('modalBody').innerHTML = renderTableHtml(game, 15);
-      document.getElementById('lbModal').classList.add('open');
-    }
-
-    function closeModal() { document.getElementById('lbModal').classList.remove('open'); }
-    renderLeaderboards();
-
-    // ניווט בין מסכים
-    function stopIntroLoop() {
-      if (introReq) {
-        cancelAnimationFrame(introReq);
-        introReq = null;
-      }
-    }
-
-    function stopDinoLoop() {
+    function stopAllGames() {
+      if (introRaf) cancelAnimationFrame(introRaf);
+      introRaf = null;
       dinoRunning = false;
-      if (dinoReq) {
-        cancelAnimationFrame(dinoReq);
-        dinoReq = null;
-      }
+      if (dinoRaf) cancelAnimationFrame(dinoRaf);
+      dinoRaf = null;
+      clearTimeout(rxTimer);
+      clearInterval(cpsTimer);
     }
 
-    function openGame(name) {
-      stopIntroLoop();
-      stopDinoLoop();
-      clearTimeout(reactionTimer);
-      clearInterval(cpsInterval);
+    function showGame(game) {
+      stopAllGames();
+      document.getElementById('menuView').classList.add('hidden');
+      document.querySelectorAll('.game-stage').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`stage-${game}`).classList.remove('hidden');
+      activeLb = game;
+      renderBoards();
 
-      document.getElementById('menu').classList.add('hidden');
-      document.querySelectorAll('.game-view').forEach(el => el.classList.remove('active'));
-      document.getElementById(`game-${name}`).classList.add('active');
-
-      if (name === 'circle') resetCircleIntro();
-      if (name === 'dino') drawDinoStatic();
-      if (name === 'reaction') resetReaction();
-      if (name === 'cps') resetCps();
-      renderLeaderboards();
+      if (game === 'circle') resetCircle();
+      if (game === 'dino') resetDino();
+      if (game === 'reaction') resetReaction();
+      if (game === 'cps') resetCps();
     }
 
-    function goHome() {
-      stopIntroLoop();
-      stopDinoLoop();
-      clearTimeout(reactionTimer);
-      clearInterval(cpsInterval);
-      document.querySelectorAll('.game-view').forEach(el => el.classList.remove('active'));
-      document.getElementById('menu').classList.remove('hidden');
-      renderLeaderboards();
+    function showMenu() {
+      stopAllGames();
+      document.querySelectorAll('.game-stage').forEach(s => s.classList.add('hidden'));
+      document.getElementById('menuView').classList.remove('hidden');
+      renderBoards();
     }
 
-    // ==================== 1. עיגול מושלם ====================
+    // Circle game
     const cCanvas = document.getElementById('circleCanvas');
     const cCtx = cCanvas.getContext('2d');
-    const cx = cCanvas.width / 2;
-    const cy = cCanvas.height / 2;
-    const introEl = document.getElementById('circleIntro');
+    const cx = cCanvas.width / 2, cy = cCanvas.height / 2;
 
-    function accuracyColor(errRatio) {
-      const t = Math.max(0, Math.min(1, errRatio * 3.6));
-      const hue = Math.round((1 - t) * 125);
+    function accColor(err) {
+      const hue = Math.round((1 - Math.max(0, Math.min(1, err * 3.6))) * 125);
       return `hsl(${hue}, 96%, 52%)`;
     }
 
-    function resetCircleIntro() {
-      stopIntroLoop();
-      circleMode = 'intro';
-      drawing = false;
-      points = [];
-      introEl.classList.remove('hidden');
-      document.getElementById('circleStatus').textContent = 'לחץ GO כדי להתחיל';
-      animateIntro();
+    function drawDot() {
+      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
+      cCtx.save();
+      cCtx.fillStyle = '#fff';
+      cCtx.shadowColor = '#fff';
+      cCtx.shadowBlur = 12;
+      cCtx.beginPath(); cCtx.arc(cx, cy, 6, 0, Math.PI * 2); cCtx.fill();
+      cCtx.restore();
     }
 
-    function animateIntro() {
-      if (circleMode !== 'intro') return;
-      introTime += 0.016;
+    function resetCircle() {
+      stopAllGames();
+      circleState = 'intro';
+      drawing = false;
+      pts = [];
+      document.getElementById('circleIntro').classList.remove('hidden');
+      document.getElementById('circleStatus').textContent = 'לחץ GO כדי להתחיל';
+      loopIntro();
+    }
+
+    function loopIntro() {
+      if (circleState !== 'intro') return;
+      introT += 0.016;
       cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-
       const ribbons = [
-        { r: 192, len: 2.3, speed: 0.9, w: 6, phase: 0.2 },
-        { r: 215, len: 1.8, speed: -0.65, w: 4, phase: 2.1 },
-        { r: 168, len: 2.6, speed: 1.15, w: 3.5, phase: 4.0 },
-        { r: 232, len: 1.4, speed: 0.45, w: 3, phase: 1.2 }
+        { r: 185, len: 2.3, sp: 0.9, w: 6, ph: 0.2 },
+        { r: 208, len: 1.8, sp: -0.65, w: 4, ph: 2.1 },
+        { r: 162, len: 2.5, sp: 1.15, w: 3.5, ph: 4.0 }
       ];
-
       for (const rib of ribbons) {
-        const steps = 48;
-        const start = introTime * rib.speed + rib.phase;
+        const steps = 44;
+        const st = introT * rib.sp + rib.ph;
         for (let i = 0; i < steps; i++) {
-          const a0 = start + (i / steps) * rib.len;
-          const a1 = start + ((i + 1) / steps) * rib.len;
-          const r0 = rib.r + Math.sin(a0 * 2 + introTime * 1.6) * 14;
-          const r1 = rib.r + Math.sin(a1 * 2 + introTime * 1.6) * 14;
+          const a0 = st + (i / steps) * rib.len;
+          const a1 = st + ((i + 1) / steps) * rib.len;
+          const r0 = rib.r + Math.sin(a0 * 2 + introT * 1.6) * 14;
+          const r1 = rib.r + Math.sin(a1 * 2 + introT * 1.6) * 14;
           const ratio = i / steps;
           const hue = Math.round(125 - ratio * 125);
-
           cCtx.save();
-          cCtx.strokeStyle = `hsla(${hue}, 98%, 52%, ${0.25 + ratio * 0.72})`;
-          cCtx.shadowColor = `hsl(${hue}, 98%, 52%)`;
-          cCtx.shadowBlur = i > steps - 8 ? 14 : 5;
+          cCtx.strokeStyle = `hsla(${hue},98%,52%,${0.25 + ratio * 0.72})`;
+          cCtx.shadowColor = `hsl(${hue},98%,52%)`;
+          cCtx.shadowBlur = i > steps - 7 ? 14 : 4;
           cCtx.lineWidth = rib.w * (0.45 + ratio * 0.85);
           cCtx.lineCap = 'round';
           cCtx.beginPath();
@@ -960,271 +796,191 @@
           cCtx.restore();
         }
       }
-      introReq = requestAnimationFrame(animateIntro);
+      introRaf = requestAnimationFrame(loopIntro);
     }
 
-    function startCircleGame() {
-      stopIntroLoop();
-      circleMode = 'ready';
+    function startCircleDraw() {
+      stopAllGames();
+      circleState = 'ready';
       drawing = false;
-      points = [];
-      introEl.classList.add('hidden');
-      drawCenterDot();
-      document.getElementById('circleStatus').textContent = 'לחץ וגרור סביב הנקודה כדי לצייר עיגול';
+      pts = [];
+      document.getElementById('circleIntro').classList.add('hidden');
+      drawDot();
+      document.getElementById('circleStatus').textContent = 'גרור עיגול סביב הנקודה הלבנה';
     }
 
-    function drawCenterDot() {
-      cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
-      cCtx.save();
-      cCtx.fillStyle = '#f8fafc';
-      cCtx.shadowColor = '#ffffff';
-      cCtx.shadowBlur = 12;
-      cCtx.beginPath();
-      cCtx.arc(cx, cy, 6, 0, Math.PI * 2);
-      cCtx.fill();
-      cCtx.restore();
+    function getCanvasPos(e) {
+      const rect = cCanvas.getBoundingClientRect();
+      const x = e.touches ? e.touches[0].clientX : e.clientX;
+      const y = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: (x - rect.left) * (cCanvas.width / rect.width), y: (y - rect.top) * (cCanvas.height / rect.height) };
     }
 
-    function getPos(e, canvas) {
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
-
-    function startDraw(e) {
-      if (!document.getElementById('game-circle').classList.contains('active')) return;
-      if (circleMode === 'intro') return;
-      e.preventDefault();
-      circleMode = 'drawing';
-      drawing = true;
-      points = [getPos(e, cCanvas)];
-      drawCenterDot();
-    }
-
-    function moveDraw(e) {
+    cCanvas.addEventListener('mousedown', e => {
+      if (circleState === 'intro') return;
+      drawing = true; pts = [getCanvasPos(e)]; drawDot();
+    });
+    cCanvas.addEventListener('mousemove', e => {
       if (!drawing) return;
-      e.preventDefault();
-      const p = getPos(e, cCanvas);
-      const prev = points[points.length - 1];
-      points.push(p);
-
-      const radii = points.map(pt => Math.hypot(pt.x - cx, pt.y - cy));
+      const p = getCanvasPos(e), prev = pts[pts.length - 1]; pts.push(p);
+      const radii = pts.map(pt => Math.hypot(pt.x - cx, pt.y - cy));
       const avg = radii.reduce((a, b) => a + b, 0) / radii.length || 1;
-      const color = accuracyColor(Math.abs(Math.hypot(p.x - cx, p.y - cy) - avg) / avg);
-
-      cCtx.save();
-      cCtx.strokeStyle = color;
-      cCtx.shadowColor = color;
-      cCtx.shadowBlur = 12;
-      cCtx.lineWidth = points.length < 8 ? 10 : 5;
-      cCtx.lineCap = 'round';
-      cCtx.beginPath();
-      cCtx.moveTo(prev.x, prev.y);
-      cCtx.lineTo(p.x, p.y);
-      cCtx.stroke();
-      cCtx.restore();
-    }
-
-    function endDraw() {
-      if (!drawing) return;
-      drawing = false;
-      if (points.length < 20) {
-        circleMode = 'ready';
-        drawCenterDot();
-        document.getElementById('circleStatus').textContent = 'העיגול קצר מדי — נסה שוב';
-        return;
-      }
-
-      const radii = points.map(p => Math.hypot(p.x - cx, p.y - cy));
+      const col = accColor(Math.abs(Math.hypot(p.x - cx, p.y - cy) - avg) / avg);
+      cCtx.save(); cCtx.strokeStyle = col; cCtx.shadowColor = col; cCtx.shadowBlur = 12;
+      cCtx.lineWidth = pts.length < 8 ? 10 : 5; cCtx.lineCap = 'round';
+      cCtx.beginPath(); cCtx.moveTo(prev.x, prev.y); cCtx.lineTo(p.x, p.y); cCtx.stroke(); cCtx.restore();
+    });
+    window.addEventListener('mouseup', () => {
+      if (!drawing) return; drawing = false;
+      if (pts.length < 20) { drawDot(); document.getElementById('circleStatus').textContent = 'קצר מדי — נסה שוב'; return; }
+      const radii = pts.map(p => Math.hypot(p.x - cx, p.y - cy));
       const avg = radii.reduce((a, b) => a + b, 0) / radii.length;
       const variance = radii.reduce((a, b) => a + Math.abs(b - avg), 0) / radii.length;
-      const closeGap = Math.hypot(points[0].x - points[points.length - 1].x, points[0].y - points[points.length - 1].y);
-      const score = Number(Math.max(0, Math.min(99.9, 100 - (variance / avg) * 180 - (closeGap / avg) * 15)).toFixed(1));
-      circleMode = 'result';
-
-      drawCenterDot();
-      for (let i = 1; i < points.length; i++) {
-        const p0 = points[i - 1], p1 = points[i];
-        const col = accuracyColor(Math.abs(Math.hypot(p1.x - cx, p1.y - cy) - avg) / avg);
-        cCtx.save();
-        cCtx.strokeStyle = col;
-        cCtx.shadowColor = col;
-        cCtx.shadowBlur = 10;
-        cCtx.lineWidth = i > points.length - 6 ? 10 : 4.5;
-        cCtx.lineCap = 'round';
-        cCtx.beginPath();
-        cCtx.moveTo(p0.x, p0.y);
-        cCtx.lineTo(p1.x, p1.y);
-        cCtx.stroke();
-        cCtx.restore();
+      const gap = Math.hypot(pts[0].x - pts[pts.length - 1].x, pts[0].y - pts[pts.length - 1].y);
+      const score = Number(Math.max(0, Math.min(99.9, 100 - (variance / avg) * 180 - (gap / avg) * 15)).toFixed(1));
+      drawDot();
+      for (let i = 1; i < pts.length; i++) {
+        const col = accColor(Math.abs(Math.hypot(pts[i].x - cx, pts[i].y - cy) - avg) / avg);
+        cCtx.save(); cCtx.strokeStyle = col; cCtx.shadowColor = col; cCtx.shadowBlur = 10;
+        cCtx.lineWidth = i > pts.length - 6 ? 10 : 4.5; cCtx.lineCap = 'round';
+        cCtx.beginPath(); cCtx.moveTo(pts[i - 1].x, pts[i - 1].y); cCtx.lineTo(pts[i].x, pts[i].y); cCtx.stroke(); cCtx.restore();
       }
-
-      const scoreColor = score >= 88 ? '#84cc16' : score >= 70 ? '#facc15' : '#ef4444';
-      cCtx.save();
-      cCtx.font = '900 58px "Courier New", monospace';
-      cCtx.textAlign = 'center';
-      cCtx.textBaseline = 'middle';
-      cCtx.fillStyle = scoreColor;
-      cCtx.shadowColor = scoreColor;
-      cCtx.shadowBlur = 24;
-      cCtx.fillText(`${score}%`, cx, cy - 6);
-      cCtx.restore();
-      drawCenterDot();
-
+      const scCol = score >= 88 ? '#84cc16' : score >= 70 ? '#facc15' : '#ef4444';
+      cCtx.save(); cCtx.font = '900 56px "Courier New", monospace'; cCtx.textAlign = 'center'; cCtx.textBaseline = 'middle';
+      cCtx.fillStyle = scCol; cCtx.shadowColor = scCol; cCtx.shadowBlur = 22; cCtx.fillText(`${score}%`, cx, cy - 6); cCtx.restore();
+      drawDot();
       document.getElementById('circleStatus').textContent = `דיוק: ${score}% — גרור שוב לניסיון נוסף`;
-      recordScore('circle', score);
-    }
+      addScore('circle', score);
+    });
 
-    cCanvas.addEventListener('mousedown', startDraw);
-    cCanvas.addEventListener('mousemove', moveDraw);
-    window.addEventListener('mouseup', endDraw);
-    cCanvas.addEventListener('touchstart', startDraw, { passive: false });
-    cCanvas.addEventListener('touchmove', moveDraw, { passive: false });
-    window.addEventListener('touchend', endDraw);
-
-    // ==================== 2. דינוזאור רץ ====================
+    // Dino game
     const dCanvas = document.getElementById('dinoCanvas');
     const dCtx = dCanvas.getContext('2d');
-
-    function drawDinoStatic() {
-      stopDinoLoop();
+    function resetDino() {
+      stopAllGames();
       dino = { x: 60, y: 170, w: 34, h: 40, vy: 0, grounded: true };
-      obstacles = []; dinoScore = 0; dinoSpeed = 6; frameCount = 0;
+      obstacles = []; dinoScore = 0; dinoSpeed = 6; dinoFrame = 0;
       renderDino();
-      document.getElementById('dinoStatus').textContent = 'לחץ על מקש רווח או על המסך כדי להתחיל ולקפוץ';
+      document.getElementById('dinoStatus').textContent = 'לחץ רווח או על המסך להתחלה וקפיצה';
     }
-
-    function startDino() {
-      drawDinoStatic();
-      dinoRunning = true;
-      document.getElementById('dinoStatus').textContent = 'ניקוד: 0';
-      dinoLoop();
-    }
-
+    function startDino() { resetDino(); dinoRunning = true; loopDino(); }
     function jumpDino() {
-      if (!document.getElementById('game-dino').classList.contains('active')) return;
+      if (document.getElementById('stage-dino').classList.contains('hidden')) return;
       if (!dinoRunning) { startDino(); return; }
       if (dino.grounded) { dino.vy = -13; dino.grounded = false; }
     }
-
-    function dinoLoop() {
+    function loopDino() {
       if (!dinoRunning) return;
-      frameCount++;
-      dinoScore = Math.floor(frameCount / 6);
-      dinoSpeed = 6 + Math.min(8, dinoScore / 150);
+      dinoFrame++; dinoScore = Math.floor(dinoFrame / 6); dinoSpeed = 6 + Math.min(8, dinoScore / 150);
       dino.vy += 0.7; dino.y += dino.vy;
       if (dino.y >= 170) { dino.y = 170; dino.vy = 0; dino.grounded = true; }
-      if (frameCount % Math.max(45, Math.floor(95 - dinoSpeed * 3)) === 0) {
-        obstacles.push({ x: dCanvas.width, y: 175, w: 22 + Math.random() * 14, h: 35 });
-      }
+      if (dinoFrame % Math.max(45, Math.floor(95 - dinoSpeed * 3)) === 0) obstacles.push({ x: dCanvas.width, y: 175, w: 24, h: 35 });
       for (let i = obstacles.length - 1; i >= 0; i--) {
-        const obs = obstacles[i]; obs.x -= dinoSpeed;
-        if (obs.x + obs.w < 0) obstacles.splice(i, 1);
-        if (dino.x < obs.x + obs.w - 4 && dino.x + dino.w - 4 > obs.x && dino.y < obs.y + obs.h && dino.y + dino.h > obs.y) {
-          stopDinoLoop();
-          recordScore('dino', dinoScore);
-          document.getElementById('dinoStatus').textContent = `נפסלת! ניקוד: ${dinoScore} (רווח למשחק חוזר)`;
-          renderDino();
-          return;
+        const o = obstacles[i]; o.x -= dinoSpeed;
+        if (o.x + o.w < 0) obstacles.splice(i, 1);
+        if (dino.x < o.x + o.w - 4 && dino.x + dino.w - 4 > o.x && dino.y < o.y + o.h && dino.y + dino.h > o.y) {
+          dinoRunning = false;
+          document.getElementById('dinoStatus').textContent = `נפסלת! ניקוד: ${dinoScore}`;
+          addScore('dino', dinoScore);
+          renderDino(); return;
         }
       }
       document.getElementById('dinoStatus').textContent = `ניקוד: ${dinoScore}`;
       renderDino();
-      dinoReq = requestAnimationFrame(dinoLoop);
+      dinoRaf = requestAnimationFrame(loopDino);
     }
-
     function renderDino() {
       dCtx.clearRect(0, 0, dCanvas.width, dCanvas.height);
-      dCtx.strokeStyle = '#475569'; dCtx.lineWidth = 2;
-      dCtx.beginPath(); dCtx.moveTo(0, 210); dCtx.lineTo(dCanvas.width, 210); dCtx.stroke();
+      dCtx.strokeStyle = '#475569'; dCtx.beginPath(); dCtx.moveTo(0, 210); dCtx.lineTo(dCanvas.width, 210); dCtx.stroke();
       dCtx.fillStyle = '#38bdf8'; dCtx.fillRect(dino.x, dino.y, dino.w, dino.h);
       dCtx.fillStyle = '#0f172a'; dCtx.fillRect(dino.x + 22, dino.y + 8, 5, 5);
-      dCtx.fillStyle = '#22c55e'; obstacles.forEach(obs => dCtx.fillRect(obs.x, obs.y, obs.w, obs.h));
+      dCtx.fillStyle = '#22c55e'; obstacles.forEach(o => dCtx.fillRect(o.x, o.y, o.w, o.h));
     }
 
-    dCanvas.addEventListener('mousedown', jumpDino);
-    dCanvas.addEventListener('touchstart', e => { e.preventDefault(); jumpDino(); }, { passive: false });
-    window.addEventListener('keydown', e => {
-      if ((e.code === 'Space' || e.code === 'ArrowUp') && document.getElementById('game-dino').classList.contains('active')) {
-        e.preventDefault(); jumpDino();
-      }
-    });
-
-    // ==================== 3. זמן תגובה ====================
+    // Reaction game
     function resetReaction() {
-      clearTimeout(reactionTimer);
-      reactionState = 'idle';
-      const box = document.getElementById('reactionBox');
-      box.className = 'reaction-box';
-      box.textContent = 'לחץ כאן כדי להתחיל';
-      document.getElementById('reactionStatus').textContent = 'כשיהיה אדום — המתן. כשיהיה ירוק — לחץ!';
+      clearTimeout(rxTimer); rxState = 'idle';
+      const p = document.getElementById('reactionPad'); p.className = 'reaction-pad'; p.textContent = 'לחץ כאן כדי להתחיל';
+      document.getElementById('reactionStatus').textContent = 'אדום = המתן • ירוק = לחץ';
     }
-
-    function handleReactionClick() {
-      const box = document.getElementById('reactionBox');
-      const status = document.getElementById('reactionStatus');
-      if (reactionState === 'idle') {
-        reactionState = 'waiting';
-        box.className = 'reaction-box waiting';
-        box.textContent = 'המתן לירוק...';
-        reactionTimer = setTimeout(() => {
-          reactionState = 'ready';
-          reactionStart = performance.now();
-          box.className = 'reaction-box ready';
-          box.textContent = 'לחץ עכשיו!';
-        }, 1500 + Math.random() * 3000);
-      } else if (reactionState === 'waiting') {
-        clearTimeout(reactionTimer);
-        reactionState = 'idle';
-        box.className = 'reaction-box';
-        box.textContent = 'מוקדם מדי! נסה שוב';
-        status.textContent = 'לחצת לפני שהפך לירוק';
+    function clickReaction() {
+      const p = document.getElementById('reactionPad');
+      if (rxState === 'idle') {
+        rxState = 'wait'; p.className = 'reaction-pad wait'; p.textContent = 'המתן לירוק...';
+        rxTimer = setTimeout(() => { rxState = 'go'; rxStart = performance.now(); p.className = 'reaction-pad go'; p.textContent = 'לחץ עכשיו!'; }, 1400 + Math.random() * 2800);
+      } else if (rxState === 'wait') {
+        clearTimeout(rxTimer); rxState = 'idle'; p.className = 'reaction-pad'; p.textContent = 'מוקדם מדי! נסה שוב';
       } else {
-        const diff = Math.round(performance.now() - reactionStart);
-        reactionState = 'idle';
-        box.className = 'reaction-box';
-        box.textContent = `${diff} ms — לחץ לניסיון נוסף`;
-        status.textContent = diff < 220 ? 'תגובה מטורפת!' : 'אחלה תוצאה!';
-        recordScore('reaction', diff);
+        const ms = Math.round(performance.now() - rxStart);
+        rxState = 'idle'; p.className = 'reaction-pad'; p.textContent = `${ms} ms — לחץ שוב`;
+        addScore('reaction', ms);
       }
     }
 
-    // ==================== 4. מבחן קליקים ====================
+    // CPS game
     function resetCps() {
-      clearInterval(cpsInterval);
-      cpsClicks = 0; cpsTimeLeft = 5.0; cpsRunning = false; cpsFinished = false;
-      document.getElementById('cpsTime').textContent = '5.0';
-      document.getElementById('cpsCount').textContent = '0';
-      document.getElementById('cpsArea').textContent = 'לחץ כאן מהר כדי להתחיל!';
-      document.getElementById('cpsStatus').textContent = '';
+      clearInterval(cpsTimer); cpsCount = 0; cpsLeft = 5.0; cpsRunning = false; cpsDone = false;
+      document.getElementById('cpsTime').textContent = '5.0'; document.getElementById('cpsCount').textContent = '0';
+      document.getElementById('cpsPad').textContent = 'לחץ כאן מהר כדי להתחיל!'; document.getElementById('cpsStatus').textContent = '';
     }
-
-    function handleCpsClick() {
-      if (cpsFinished) return;
+    function clickCps() {
+      if (cpsDone) return;
       if (!cpsRunning) {
-        cpsRunning = true;
-        document.getElementById('cpsArea').textContent = 'המשך ללחוץ!';
-        cpsInterval = setInterval(() => {
-          cpsTimeLeft -= 0.1;
-          if (cpsTimeLeft <= 0) {
-            cpsTimeLeft = 0; clearInterval(cpsInterval); cpsRunning = false; cpsFinished = true;
-            const cps = Number((cpsClicks / 5).toFixed(1));
+        cpsRunning = true; document.getElementById('cpsPad').textContent = 'המשך ללחוץ!';
+        cpsTimer = setInterval(() => {
+          cpsLeft -= 0.1;
+          if (cpsLeft <= 0) {
+            cpsLeft = 0; clearInterval(cpsTimer); cpsRunning = false; cpsDone = true;
+            const cps = Number((cpsCount / 5).toFixed(1));
             document.getElementById('cpsTime').textContent = '0.0';
-            document.getElementById('cpsArea').textContent = `נגמר הזמן! ${cps} CPS`;
-            document.getElementById('cpsStatus').textContent = `סה"כ ${cpsClicks} קליקים ב-5 שניות`;
-            recordScore('cps', cps);
+            document.getElementById('cpsPad').textContent = `נגמר! ${cps} CPS`;
+            document.getElementById('cpsStatus').textContent = `סה"כ ${cpsCount} קליקים`;
+            addScore('cps', cps);
           } else {
-            document.getElementById('cpsTime').textContent = cpsTimeLeft.toFixed(1);
+            document.getElementById('cpsTime').textContent = cpsLeft.toFixed(1);
           }
         }, 100);
       }
-      cpsClicks++;
-      document.getElementById('cpsCount').textContent = cpsClicks;
+      cpsCount++; document.getElementById('cpsCount').textContent = cpsCount;
     }
+
+    // Wire events safely
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedName = getName();
+      if (savedName) {
+        document.getElementById('playerBadge').textContent = savedName;
+      } else {
+        openNameModal();
+      }
+
+      document.getElementById('saveNameBtn').addEventListener('click', saveName);
+      document.getElementById('nameInput').addEventListener('keydown', e => { if (e.key === 'Enter') saveName(); });
+      document.getElementById('changeNameBtn').addEventListener('click', openNameModal);
+      document.getElementById('resetScoresBtn').addEventListener('click', () => {
+        scores = { circle: [], dino: [], reaction: [], cps: [] };
+        localStorage.removeItem(SCORES_KEY);
+        renderBoards();
+      });
+
+      document.querySelectorAll('.play-btn').forEach(btn => {
+        btn.addEventListener('click', () => showGame(btn.dataset.game));
+      });
+      document.querySelectorAll('.back-btn').forEach(btn => btn.addEventListener('click', showMenu));
+      document.querySelectorAll('#sidebarTabs .tab-btn, .tab-jump').forEach(btn => {
+        btn.addEventListener('click', () => { activeLb = btn.dataset.lb; renderBoards(); });
+      });
+
+      document.getElementById('circleGoBtn').addEventListener('click', startCircleDraw);
+      document.getElementById('circleGoResetBtn').addEventListener('click', resetCircle);
+      document.getElementById('dinoRestartBtn').addEventListener('click', startDino);
+      dCanvas.addEventListener('mousedown', jumpDino);
+      window.addEventListener('keydown', e => { if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); jumpDino(); } });
+      document.getElementById('reactionPad').addEventListener('click', clickReaction);
+      document.getElementById('cpsPad').addEventListener('click', clickCps);
+      document.getElementById('cpsResetBtn').addEventListener('click', resetCps);
+
+      renderBoards();
+    });
   </script>
 </body>
 </html>
